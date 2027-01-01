@@ -206,7 +206,7 @@ jobs:
       # https://github.com/marocchino/sticky-pull-request-comment
       - name: Comment preview URL
         if: steps.pr.outputs.result == 'deploy'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: pr-preview
           number: ${{ steps.pr.outputs.number }}
@@ -217,7 +217,7 @@ jobs:
 
       - name: Comment why there is no preview
         if: steps.pr.outputs.result == 'untrusted'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: pr-preview
           number: ${{ steps.pr.outputs.number }}
@@ -271,7 +271,7 @@ jobs:
       # https://github.com/marocchino/sticky-pull-request-comment
       - name: Comment that the preview was removed
         if: steps.remove.outputs.changed == 'true'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: pr-preview
           number: ${{ github.event.pull_request.number }}
